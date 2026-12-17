@@ -106,6 +106,10 @@ const parseConsolidadoDate = (dateString: string): Date => {
   }
 };
 
+// A planilha é só do Parkshopping, e linhas novas às vezes chegam com Cliente vazio.
+// Sem o fallback elas somem das rotas /parkshopping/..., que filtram por cliente.
+const CLIENTE_CONSOLIDADO = 'Parkshopping';
+
 // Formato "Consolidado" original: 29 colunas (Parkshopping).
 // Atenção: "Localização" ocupa o índice 27 — Cliente fica em 28, não em 27.
 const parseConsolidadoRows = (rows: string[][]): ProcessedCampaignData[] => {
@@ -139,7 +143,7 @@ const parseConsolidadoRows = (rows: string[][]): ProcessedCampaignData[] => {
       image: '',
       campanha: row[26] || '',
       numeroPi,
-      cliente: row[28] || '',
+      cliente: row[28]?.trim() || CLIENTE_CONSOLIDADO,
       agencia: row[20] || ''
     });
   });
